@@ -1,0 +1,43 @@
+<%- include('includes/head') %>
+<%- include('includes/nave') %>
+
+<div class="container my-5">
+  <div class="row justify-content-center">
+    <div class="col-12 col-md-8 col-lg-8">
+      <div class="card shadow-sm rounded-4 p-4">
+
+        <h1 class="text-center">Agenda</h1>
+        <% if (contatos.length > 0) { %>
+          
+          <p class="text-center lead">Seus contatos estão abaixo.</p>
+          
+          <%- include('includes/messages') %>
+          
+          <div class="table-responsive">
+            <table class="table my-3">
+              <% contatos.forEach(contato => { %>
+                <tr>
+                  <td><%= contato.nome %></td>
+                  <td><%= contato.sobrenome %></td>
+                  <td><%= contato.telefone %></td>
+                  <td><%= contato.email %></td>
+                  <td><a href="/contato/<%= contato._id %>">Editar</a></td>
+                  <td><a class="text-danger" href="/contatoDelete/<%= contato._id %>">Excluir</a></td>
+                  
+                </tr>
+  
+              <% }) %>
+            </table>
+          </div>
+        <% } else { %>
+            <p class="text-center lead">Você não tem nenhum contato registrado!</p>
+        <% } %>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<%- include('includes/footer') %>
+
+

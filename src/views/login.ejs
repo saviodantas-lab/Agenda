@@ -1,0 +1,47 @@
+<%- include('includes/head') %>
+  <%- include('includes/nave') %>
+
+    <div class="container my-5">
+      <div class="row justify-content-center">
+        <div class="col-12 col-md-8 col-lg-8">
+          <div class="card shadow-sm rounded-4 p-4">
+
+            <h1 class="text-center">Faça login</h1>
+
+            <p class="text-center lead">
+              Entre com suas credenciais para gerenciar seus contatos.
+            </p>
+
+            <%- include('includes/messages') %>
+
+            <form class="form-login" action="/login" method="POST">
+              <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+              <div class="mb-3">
+                <label for="email" class="form-label">Seu e-mail</label>
+                <input type="email" class="form-control" name="email">
+                <p class="email-Invalido my-2 text-danger d-none">E-mail invalido.</p>
+              </div>
+
+              <div class="mb-3">
+                <label for="password" class="form-label">Senha</label>
+                <input type="password" class="form-control" name="password">
+                <p class="password-Invalido my-2 text-danger d-none">A senha precisa ter entre 6 e 50 caractere.</p>
+              </div>
+
+              <button type="submit" class="btn btn-primary w-100">
+                Entrar na minha conta
+              </button>
+
+              <p class="text-center mt-3 mb-0">
+                Não tem uma conta?
+                <a href="/register">Crie sua conta agora!</a>
+              </p>
+            </form>
+
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <%- include('includes/footer') %>
+

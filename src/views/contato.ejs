@@ -1,0 +1,49 @@
+<%- include('includes/head') %>
+  <%- include('includes/nave') %>
+
+    <div class="container my-5">
+      <div class="row justify-content-center">
+        <div class="col-12 col-md-8 col-lg-8">
+          <div class="card shadow-sm rounded-4 p-4">
+
+            <h1 class="text-center">Cadastrar novo contato</h1>
+            <p class="text-center lead">Preencha os campos abaixo para criar um novo contato.</p>
+
+            <% if (contato._id) { %>
+              <form action="/contatoEdit/<%= contato._id %>" method="POST">
+                <% } else { %>
+                  <form action="/registerContato" method="POST">
+                    <% } %>
+
+                      <%- include('includes/messages') %>
+
+                        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                        <div class="mb-3">
+                          <label>Nome</label>
+                          <input value="<%= contato.nome %>" type="text" class="form-control" name="nome">
+                        </div>
+                        <div class="mb-3">
+                          <label>Sobrenome</label>
+                          <input value="<%= contato.sobrenome %>" type="text" class="form-control" name="sobrenome">
+                        </div>
+                        <div class="mb-3">
+                          <label>Email</label>
+                          <input value="<%= contato.email %>" type="email" class="form-control" name="email">
+                        </div>
+                        <div class="mb-3">
+                          <label>Telefone</label>
+                          <input value="<%= contato.telefone %>" type="tel" class="form-control" name="telefone">
+                        </div>
+
+                        <button type="submit" class="btn btn-primary w-100">
+                          Criar contato
+                        </button>
+
+                  </form>
+
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <%- include('includes/footer') %>
